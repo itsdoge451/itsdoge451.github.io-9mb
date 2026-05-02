@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompressIt Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="panel left">
+      <h1>Web Compressor</h1>
+      <p>Pick a sound, video, or image file and compress it in your browser.</p>
+      <button id="browseBtn">Browse</button>
+      <input id="fileInput" type="file" accept="audio/*,video/*,image/*" hidden />
+      <div class="file-info">
+        <label>Selected file</label>
+        <div id="selectedFile">No file selected</div>
+      </div>
+      <div class="target-control">
+        <label for="targetSize">Target size (MB)</label>
+        <input id="targetSize" type="number" min="1" value="9" />
+      </div>
+      <button id="compressBtn" disabled>Compress</button>
+      <button id="backBtn" class="secondary hidden">Back</button>
+      <div id="status" class="status">Ready.</div>
+    </div>
+    <div class="panel right">
+      <h2>Result</h2>
+      <div class="result-card">
+        <div><strong>Input file:</strong> <span id="resultInput">-</span></div>
+        <div><strong>Target size:</strong> <span id="resultTarget">9 MB</span></div>
+        <div><strong>Actual size:</strong> <span id="resultSize">-</span></div>
+        <div><strong>Status:</strong> <span id="resultStatus">Waiting to compress</span></div>
+      </div>
+      <a id="downloadBtn" class="hidden button-link">Download compressed file</a>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.8/dist/ffmpeg.min.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
